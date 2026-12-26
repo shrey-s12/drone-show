@@ -1165,12 +1165,12 @@ function useImage(img) {
   buildShow();
   time = 0;
   $('welcome').hidden = true;
-  $('bReplay').hidden = $('bSave').hidden = $('bName').hidden = false;
+  $('bSave').hidden = false;
 }
 function showWelcome() {
   $('welcomeName').value = name;
   $('welcome').hidden = false;
-  $('bReplay').hidden = $('bSave').hidden = $('bName').hidden = true;
+  $('bSave').hidden = true;
 }
 let messageTimer;
 function say(text) {
@@ -1230,19 +1230,12 @@ function showSoundState() {
   $('bSound').setAttribute('aria-label', label);
 }
 const actions = {
-  u: () => $('file').click(),
-  n: () => {
-    if (!show) return;
-    const answer = prompt('Name to write in drones (leave empty for none):', name);
-    if (answer !== null) { setName(answer); buildShow(); }
-  },
-  r: () => { time = 0; },
   s: savePicture,
   m: () => { sound.set(!sound.on); showSoundState(); }
 };
-for (const [id, k] of [['bPhoto', 'u'], ['bName', 'n'], ['bReplay', 'r'], ['bSave', 's'], ['bSound', 'm']])
+for (const [id, k] of [['bSave', 's'], ['bSound', 'm']])
   $(id).addEventListener('click', e => { actions[k](); if (e.detail) e.currentTarget.blur(); });
-$('choose').addEventListener('click', actions.u);
+$('choose').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
 canvas.addEventListener('click', () => { if (show) time = 4.8; });
 
@@ -1275,7 +1268,7 @@ showSoundState();
 setSize();
 wakeBar();
 const first = query.get('photo') || window.PHOTO_SRC;
-if (first) loadPhoto(first, "That photo couldn't be opened here. Use the photo button to choose one."); else showWelcome();
+if (first) loadPhoto(first, "That photo couldn't be opened here. Please choose another one."); else showWelcome();
 requestAnimationFrame(now => { last = now; frame(now); });
 
 // Handy in the browser console, and used for testing: DroneShow.at(14) draws one moment of the show.
